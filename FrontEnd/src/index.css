@@ -1,0 +1,278 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #ecfdf5;
+  background: #071a14;
+  height: 100%;
+   background: linear-gradient(135deg, #071a14, #0c2b22, #123d30, #071a14);
+  background-size: 300% 300%;
+  animation: greenShift 12s ease-in-out infinite;
+}
+
+
+
+
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.oldal {
+  width: min(1200px, 92%);
+  margin: 0 auto;
+  padding: 48px 0;
+}
+
+h1 {
+  margin-bottom: 24px;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -0.04em;
+}
+
+h2 {
+  margin-bottom: 18px;
+  font-size: 1.35rem;
+}
+
+/* Feltöltési űrlap */
+
+.feltoltes-panel {
+  margin-bottom: 36px;
+  padding: clamp(18px, 4vw, 30px);
+  border: 1px solid #d5e1dc;
+  border-top: 4px solid #187261;
+  height: 40%;
+  margin-top: 2.5rem;
+  border-radius: 16px;
+  background: #0f2e24;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  
+  
+}
+
+.urlap-sor {
+  display: flex;
+  gap: 12px;
+}
+
+input[type="file"] {
+  flex: 1;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid #34d399;
+  border-radius: 8px;
+  background: #0f2e24;
+  cursor: pointer;
+  justify-content: center;
+
+}
+
+input[type="file"]::hover{
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(23, 77, 60, 0.35);
+  transform: translateY(-1px);
+}
+
+input::file-selector-button {
+  margin-right: 10px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 5px;
+  color: #ecfdf5;
+  justify-content: center;
+  background: #0f2e24;
+  cursor: pointer;
+}
+
+
+
+button {
+  padding: 22px 20px;
+  border: 2px solid;
+  width: 30%;
+  border-radius: 8px;
+  border-color: #187261;
+  color: #ecfdf5;
+  background: #153f32;
+  font-weight: 600;
+  cursor: pointer;
+  text-wrap: 23%;
+}
+
+button:hover {
+  background: #0e5145;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(23, 77, 60, 0.35);
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.sugo,
+.hiba,
+.siker {
+  margin-top: 12px;
+}
+
+.sugo,
+.kartya-adatok p,
+.ures-lista {
+  color: #86efac;
+}
+
+.sugo {
+  font-size: 0.9rem;
+}
+
+.hiba {
+  color: #a12626;
+}
+
+.siker {
+  color: #146145;
+}
+
+/* Képgaléria */
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 20px;
+}
+
+.kep-kartya {
+  overflow: hidden;
+  border: 1px solid #d5e1dc;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 4px 14px rgb(30 55 48 / 6%);
+}
+
+.kep-kartya a,
+.kep-kartya img {
+  display: block;
+  width: 100%;
+}
+
+.kep-kartya img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.kartya-adatok {
+  padding: 16px;
+}
+
+.kartya-adatok h3 {
+  margin-bottom: 6px;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.kartya-adatok p {
+  font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+  .oldal {
+    padding: 24px 0;
+  }
+
+  .urlap-sor {
+    flex-direction: column;
+  }
+}
+
+
+.selectable-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.selectable-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid #0f2e24;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.522);
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.selectable-item:hover {
+  border-color: #34d399;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.547), 0 0 0 1px rgba(23, 77, 60, 0.47);
+}
+
+.selectable-item.selected {
+  border-color: #34d399;
+  background-color: #0f2e24;
+}
+
+.item-content p {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: #ecfdf5;
+}
+
+.app-container{
+
+  width: 40%;
+}
+
+.ketoldal{
+  display: flex;
+  flex-direction: row;
+  gap: 8rem;
+  justify-content: space-evenly;
+}
+
+.Lablec {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+    justify-self: center;
+    padding: 22px 20px;
+    text-align: center;
+    color: #86efac;
+    background-color: #0e514516;
+    border: #071a14 1px solid;
+}
+
+
+
+@keyframes greenShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}

@@ -1,0 +1,14 @@
+# Függőségek
+node_modules/
+BackEnd/node_modules/
+FrontEnd/node_modules/
+
+# Build és ideiglenes fájlok
+dist/
+FrontEnd/dist/
+.env
+.env.local
+*.log
+
+# Feltöltött fájlok (ha nem szeretnéd verziózni)
+BackEnd/uploads/kepek/
