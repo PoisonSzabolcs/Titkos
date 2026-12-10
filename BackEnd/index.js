@@ -61,10 +61,10 @@ const tarhely = multer.diskStorage({
 // maga a feltöltés, max 50MB és csak jpg, jpeg, png és webp formátumokat enged
 const feltoltes = multer({
     storage: tarhely,
-    limits: {fileSize: 1024* 1024 * 100},
+    limits: {fileSize: 1024* 1024 * 1024},
     fileFilter: (_req, file, cb) => {
         const kiterjesztes = path.extname(file.originalname).toLowerCase();
-        cb(null, ['.cs', '.zip', '.rar', '.txt', '.js', '.jsx', '.css', '.html', '.json', '.png', '.jpg' , '.jpeg', '.webp', '.svg', '.avif', '.gif'].includes(kiterjesztes));
+        cb(null, ['.cs', '.zip', '.rar', '.txt', '.js', '.rs', '.sql',  '.jsx', '.css', '.html', '.json', '.png', '.jpg' , '.jpeg', '.webp', '.svg', '.avif', '.gif'].includes(kiterjesztes));
     } 
 })
 

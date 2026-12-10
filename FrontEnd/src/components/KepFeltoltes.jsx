@@ -26,8 +26,8 @@ export default function KepFeltoltes({ targetIp }) {
             return
         }
 
-        if (fajl.size > 100 * 1024 * 1024) {
-            setHiba('A fájl mérete legfeljebb 100MB lehet')
+        if (fajl.size > 1024 * 1024 * 1024) {
+            setHiba('A fájl mérete legfeljebb 1GB lehet')
             return
         }
 
@@ -66,11 +66,11 @@ export default function KepFeltoltes({ targetIp }) {
             <form onSubmit={kepKuldese} >
                 <label htmlFor="kep">Válassz egy fájlt a gépedről</label>
                 <div className="urlap-sor">
-                    <input type="file" id="kep" accept=".rar, .zip,  .cs, .txt, .js, .jsx, .css, .html, .json, .png, .jpg, .jpeg, .webp, .svg, .avif, .gif" onChange={fajlKivalasztva} />
+                    <input type="file" id="kep" accept=".rar, .zip, .rs, .sql,  .cs, .txt, .js, .jsx, .css, .html, .json, .png, .jpg, .jpeg, .webp, .svg, .avif, .gif" onChange={fajlKivalasztva} />
                     <button type="submit" disabled={feltoltes || !targetIp || !fajl }>{!targetIp || !fajl ? 'Válassz személyt és egy fájlt ki' : feltoltes ? 'Feltöltés...' : 'Fájl feltöltése'}
                     </button>
                 </div>
-                <p id='fajl-sugo' className='sugo'>cs, txt, zip, rar, js, jsx, css, html, json, png, jpg, jpeg, webp, svg, avif, gif - Legfeljebb 100MB</p>
+                <p id='fajl-sugo' className='sugo'>cs, txt, zip, rar, rs, sql, js, jsx, css, html, json, png, jpg, jpeg, webp, svg, avif, gif - Legfeljebb 1GB</p>
                 {hiba && <p className='hiba' role='alert'>{hiba}</p>}
                 {uzenet && <p className='siker' role='alert'>{uzenet}</p>}
             </form>
