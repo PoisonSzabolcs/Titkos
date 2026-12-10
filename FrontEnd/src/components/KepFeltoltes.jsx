@@ -36,7 +36,7 @@ export default function KepFeltoltes({ targetIp }) {
         //console.log(formData);
         try {
             setFeltoltes(true)
-            const res = await fetch(`http://${targetIp}:9000/api/kepek`, {
+            const res = await fetch(`http://${targetIp}:9091/api/kepek`, {
                 method: 'POST',
                 body: formData
             })
