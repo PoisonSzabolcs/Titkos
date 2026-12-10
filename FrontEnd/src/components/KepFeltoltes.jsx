@@ -66,11 +66,11 @@ export default function KepFeltoltes({ targetIp }) {
             <form onSubmit={kepKuldese} >
                 <label htmlFor="kep">Válassz egy fájlt a gépedről</label>
                 <div className="urlap-sor">
-                    <input type="file" id="kep" accept=".rar, .zip,  .cs, .txt" onChange={fajlKivalasztva} />
+                    <input type="file" id="kep" accept=".rar, .zip,  .cs, .txt, .js, .jsx, .css, .html, .json, .png, .jpeg, .webp, .svg, .avif, .gif" onChange={fajlKivalasztva} />
                     <button type="submit" disabled={feltoltes || !targetIp || !fajl }>{!targetIp || !fajl ? 'Válassz személyt és egy fájlt ki' : feltoltes ? 'Feltöltés...' : 'Fájl feltöltése'}
                     </button>
                 </div>
-                <p id='fajl-sugo' className='sugo'>cs, txt, zip, rar - Legfeljebb 100MB</p>
+                <p id='fajl-sugo' className='sugo'>cs, txt, zip, rar, js, jsx, css, html, json, png, jpeg, webp, svg, avif, gif - Legfeljebb 100MB</p>
                 {hiba && <p className='hiba' role='alert'>{hiba}</p>}
                 {uzenet && <p className='siker' role='alert'>{uzenet}</p>}
             </form>

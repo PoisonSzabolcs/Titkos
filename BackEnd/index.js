@@ -64,14 +64,14 @@ const feltoltes = multer({
     limits: {fileSize: 1024* 1024 * 100},
     fileFilter: (_req, file, cb) => {
         const kiterjesztes = path.extname(file.originalname).toLowerCase();
-        cb(null, ['.cs', '.zip', '.rar', '.txt'].includes(kiterjesztes));
+        cb(null, ['.cs', '.zip', '.rar', '.txt', '.js', '.jsx', '.css', '.html', '.json', '.png', '.jpeg', '.webp', '.svg', '.avif', '.gif'].includes(kiterjesztes));
     } 
 })
 
 // --- VÉGPONTOK - ENDPOINTS ---
 app.post('/api/kepek', feltoltes.single('kep'), async (req, res) => {
     if(!req.file){
-        return res.status(400).json({error: "Válasz .txt, .cs, .zip vagy .rar fájlt!"})
+        return res.status(400).json({error: "Válasz .txt, .cs, .zip, .rar ... stb fájlt!"})
     }
 
     const kep =  req.file
