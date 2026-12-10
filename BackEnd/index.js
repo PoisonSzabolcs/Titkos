@@ -64,7 +64,7 @@ const feltoltes = multer({
     limits: {fileSize: 1024* 1024 * 100},
     fileFilter: (_req, file, cb) => {
         const kiterjesztes = path.extname(file.originalname).toLowerCase();
-        cb(null, ['.cs', '.zip', '.rar', '.txt', '.js', '.jsx', '.css', '.html', '.json', '.png', '.jpeg', '.webp', '.svg', '.avif', '.gif'].includes(kiterjesztes));
+        cb(null, ['.cs', '.zip', '.rar', '.txt', '.js', '.jsx', '.css', '.html', '.json', '.png', '.jpg' , '.jpeg', '.webp', '.svg', '.avif', '.gif'].includes(kiterjesztes));
     } 
 })
 
