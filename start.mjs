@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const isWin = process.platform === 'win32';
 const npmCmd = isWin ? 'npm.cmd' : 'npm';
-const url = 'http://localhost:5173';
+const url = 'http://localhost:5174';
 
 function runProcess(name, cwd, args) {
   const child = spawn(npmCmd, args, {

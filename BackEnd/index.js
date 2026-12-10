@@ -31,10 +31,10 @@ function getLocalIp(fallback = '11.0.0.198') {
 }
 
 const HOST = getLocalIp('11.0.0.198');
-const PORT = 9000
+const PORT = 9091
 app.use(
   cors({
-    origin: ['http://localhost:5173', `$http://{HOST}:5173`],
+    origin: ['http://localhost:5173', `$http://{HOST}:5174`, 'http://localhost:5174'],
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
     allowedHeaders: ['Content-Type', 'Authorization'],
   })
